@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Chat Unipar</title>
+    <style>
+        :root{
+            --principal:#E30613;
+            --principal-escuro:#B3000F;
+            --borda:#000;
+            --fundo:#f7f7f7;
+            --bolha:#eeeeee;
+            --bolha-minha:#d1fae5;
+            --bolha-sistema:#fff3cd;
+            --bolha-sistema-borda:#facc15;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0; font-family:Arial, sans-serif;
+            min-height:100vh; display:flex; justify-content:center; align-items:center;
+            background:var(--principal); padding:20px;
+        }
+        .card{
+            width:900px; background:#fff;
+            border:2px solid var(--borda); border-radius:14px;
+            box-shadow:0 6px 18px rgba(0,0,0,.25);
+            display:flex; flex-direction:column; overflow:hidden;
+        }
+        .login-bar{
+            display:flex; align-items:center; gap:10px;
+            background:var(--principal); padding:10px 14px;
+        }
+        .login-bar label{ color:#fff; font-weight:bold }
+        .login-bar input{
+            flex:1; padding:8px 12px; border:1px solid #ccc; border-radius:8px;
+        }
+        .login-bar button{
+            background:#fff; color:var(--principal);
+            border:1px solid var(--borda); border-radius:8px;
+            padding:8px 12px; cursor:pointer; font-weight:bold;
+        }
+        .login-bar button:hover{ background:#eee }
+        .topo{
+            background:var(--principal-escuro); color:#fff; padding:10px 14px;
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        .chat{ display:flex; flex-direction:column; height:500px; }
+        .mensagens{ flex:1; overflow:auto; padding:12px; background:var(--fundo); }
+        .linha{ display:flex; margin:6px 0; }
+        .linha.minha{ justify-content:flex-end; }
+        .linha.sistema{ justify-content:center; }
+        .bolha{
+            display:inline-block; max-width:70%;
+            background:var(--bolha); padding:8px 12px;
+            border-radius:12px; border:1px solid #ccc; line-height:1.3;
+        }
+        .bolha.minha{
+            background:var(--bolha-minha); border-color:#22c55e; text-align:right;
+        }
+        .bolha.sistema{
+            background:var(--bolha-sistema); border-color:var(--bolha-sistema-borda);
+            font-size:12px; color:#7a5d00;
+        }
+        .composer{
+            display:flex; gap:10px; padding:10px; border-top:1px solid #ccc; background:#fff;
+        }
+        .composer input{
+            flex:1; padding:10px; border:1px solid #ccc; border-radius:8px;
+        }
+        .composer button{
+            background:var(--principal); color:#fff;
+            border:1px solid #7a000a; border-radius:8px;
+            padding:10px 16px; font-weight:bold; cursor:pointer;
+        }
+        .composer button:hover{ background:var(--principal-escuro) }
+    </style>
+</head>
+<body>
+<section class="card">
+    <div class="login-bar">
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Digite seu username">
+        <button onclick="enterChatRoom()">Entrar</button>
+        <button onclick="leaveChatRoom()">Sair</button>
+    </div>
+    <div class="chat">
+        <div class="topo">
+            <strong>Chat Unipar</strong>
+            <span id="status">conecte-se para começar</span>
+        </div>
+        <div id="messages" class="mensagens"></div>
+        <div class="composer">
+            <input id="messageInput" type="text" placeholder="Digite sua mensagem..."
+                   onkeydown="if(event.key==='Enter'){sendMessage()}">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
